@@ -91,7 +91,7 @@ export const caseStudies: CaseStudy[] = [
 
 export const moreWork = [
   { title: "AutoLead Manager (live)", text: "Sales growth dashboard for lead discovery, email campaigns and pipeline tracking. Live frontend demo; the Python backend runs on a server.", stack: "React · Vite · Python", repo: "https://autolead-manager.pages.dev/" },
-{ title: "Inno-AI (live)", text: "Ingredient compliance checker for EU and US food additive rules with substitution ideas. Runs on a Cloudflare Worker with a D1 SQLite database.", stack: "TypeScript · Cloudflare Workers · D1", repo: "https://inno-ai.shahedalfahad19.workers.dev/" },
+{ title: "Inno-AI (live)", text: "Ingredient compliance checker for EU and US food additive rules with substitution ideas. Runs on a Cloudflare Worker with a D1 SQLite database.", stack: "TypeScript · Cloudflare Workers · D1", repo: "https://inno-ai.abdullah-al-fahad.workers.dev/" },
   {
     title: "AI Content Repurposer",
     text: "FastAPI and React app that turns video and audio into transcripts, summaries, captions and subtitles.",
@@ -135,10 +135,10 @@ export const moreWork = [
     repo: "https://github.com/shahed1475/software-agency-portal",
   },
   {
-    title: "PopupGenix Website",
+    title: "PopupGenix Website (live)",
     text: "Marketing site built with React, TypeScript and Supabase.",
     stack: "React · Supabase · Tailwind",
-    repo: "https://github.com/shahed1475/popupgenix-website",
+    repo: "https://popupgenix-website.pages.dev/",
   },
 ];
 
