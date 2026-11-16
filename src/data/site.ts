@@ -107,25 +107,50 @@ export const caseStudies: CaseStudy[] = [
     flowLabel: "Pipeline",
     flow: ["Find", "Check", "Tailor", "You review and send"],
   },
-];
-
-export const moreWork = [
   {
+    index: "06",
     title: "HOM",
-    text: "Finds businesses in a market, researches their decision makers and drafts personal outreach that you approve. Live frontend demo; the Python backend runs on a server.",
-    stack: "React · Vite · Cloudflare Pages",
+    kicker: "Lead research and outreach workspace",
+    summary:
+      "Finds businesses in your market, researches their decision makers and drafts personal outreach that you approve, in one private workspace.",
+    points: [
+      "Starts from a market: it finds the businesses, then researches who decides at each one.",
+      "Drafts personal outreach for each contact. Nothing goes out until you approve it.",
+      "The live site is the frontend demo. The Python backend runs on a server.",
+    ],
+    stack: ["React", "Vite", "Python", "Cloudflare Pages"],
     live: "https://autolead-manager.pages.dev/",
+    flowLabel: "Pipeline",
+    flow: ["Find businesses", "Research decision makers", "Draft outreach", "Your approval"],
   },
   {
+    index: "07",
     title: "Sprint CRM AI",
-    text: "AI-powered CRM with lead discovery, automated email campaigns and analytics.",
-    stack: "Supabase · Cloudflare Pages",
+    kicker: "AI-powered CRM",
+    summary:
+      "A CRM with AI lead discovery, automated email campaigns and analytics, so a sales team can find leads and follow up from one place.",
+    points: [
+      "Lead discovery finds prospects for a campaign instead of leaving the list to be built by hand.",
+      "Automated email campaigns send follow-ups on a schedule.",
+      "Analytics show how campaigns and leads are performing.",
+    ],
+    stack: ["React", "Supabase", "Cloudflare Pages"],
     live: "https://sprintcrm-ai.pages.dev/",
+    flowLabel: "Pipeline",
+    flow: ["Discover leads", "Run campaign", "Track results"],
   },
   {
+    index: "08",
     title: "PopupGenix Website",
-    text: "Marketing site for my software company, built with React, TypeScript and Supabase.",
-    stack: "React · Supabase · Tailwind",
+    kicker: "Marketing site for my software company",
+    summary:
+      "The public website of PopupGenix, covering web development, mobile apps and digital marketing for businesses.",
+    points: [
+      "Presents the company's services and portfolio in one responsive site.",
+      "Built with React, TypeScript and Tailwind, with Supabase behind it.",
+      "Deployed on Cloudflare Pages and updated by pushing to the repository.",
+    ],
+    stack: ["React", "TypeScript", "Tailwind", "Supabase"],
     live: "https://popupgenix-website.pages.dev/",
   },
 ];

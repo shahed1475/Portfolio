@@ -2,7 +2,7 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import "./experience.css";
 import { Effects } from "@/components/effects";
 import { Flow } from "@/components/flow";
-import { caseStudies, moreWork, principles, profile, stack, tools } from "@/data/site";
+import { caseStudies, principles, profile, stack, tools } from "@/data/site";
 
 const Arrow = () => (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -109,7 +109,7 @@ export default function Home() {
             </header>
             <div className="exp-item" data-reveal>
               <div className="exp-when">
-                <span className="mono">Mar 2024 – Present</span>
+                <span className="mono">Mar 2024 to present</span>
                 <span className="exp-place">PopupGenix</span>
               </div>
               <div className="exp-main">
@@ -133,7 +133,7 @@ export default function Home() {
           <div className="wrap">
             <header className="sec-head" data-reveal>
               <p className="eyebrow">Selected work</p>
-              <h2>Five systems, built end to end.</h2>
+              <h2>Eight live projects, built end to end.</h2>
             </header>
 
             <div className="cases">
@@ -167,19 +167,6 @@ export default function Home() {
               ))}
             </div>
 
-            <h3 className="sub" data-reveal>More live projects</h3>
-            <div className="grid-more">
-              {moreWork.map((m, i) => (
-                <a key={m.title} className="card more" href={m.live} target="_blank" rel="noreferrer" data-reveal style={delay(i % 4)}>
-                  <div className="more-top">
-                    <h4>{m.title}</h4>
-                    <Arrow />
-                  </div>
-                  <p>{m.text}</p>
-                  <span className="mono">{m.stack}</span>
-                </a>
-              ))}
-            </div>
           </div>
         </section>
 
