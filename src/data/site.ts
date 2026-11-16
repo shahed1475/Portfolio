@@ -2,14 +2,18 @@ export const profile = {
   name: "Abdullah Al Fahad",
   handle: "shahed1475",
   role: "Software engineer · AI automation & full-stack",
-  github: "https://github.com/shahed1475",
-  avatar: "https://github.com/shahed1475.png?size=240",
+  avatar: "/avatar.png",
   email: "shahedalfahad19@gmail.com",
   phone: "+8801879574874",
   phoneDisplay: "+880 1879 574874",
   linkedin: "https://www.linkedin.com/in/abdullah-al-fahad-sarkar-4b1a5b424/",
 };
 
+/**
+ * Only projects that are deployed and open to the public are listed here.
+ * Each entry's `live` URL was checked and loads a working site. Projects that
+ * exist only as source code or private repositories are deliberately left out.
+ */
 export type CaseStudy = {
   index: string;
   title: string;
@@ -17,7 +21,7 @@ export type CaseStudy = {
   summary: string;
   points: string[];
   stack: string[];
-  repo?: string;
+  live: string;
   flowLabel?: string;
   flow?: string[];
 };
@@ -25,134 +29,104 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     index: "01",
-    title: "Studio",
-    kicker: "Autonomous YouTube channel",
+    title: "Nightloom",
+    kicker: "A team of agents for your channel",
     summary:
-      "A local-first pipeline that writes, voices, renders, reviews and uploads videos, with an always-on Docker worker behind a control dashboard.",
+      "Name a niche and a team of agents researches it, scripts it and prepares each video for YouTube, TikTok, Instagram and Facebook. A person approves every one.",
     points: [
-      "Ollama writes the script, edge-tts narrates it, Pexels supplies footage and ffmpeg renders 1080×1920 Shorts with word-timed captions.",
-      "A reviewer agent blocks a video on bad files, repeated lines, duplicate titles or risky claims before anything is scheduled.",
-      "Autopilot ships switched off. Hold, publish slots and daily upload limits keep a human in control.",
+      "Seven agents research the niche, plan formats, draft scripts and package each video, passing work to each other over the open A2A protocol.",
+      "A reviewer checks every draft, and each stored fact carries its source and a label such as verified, partly verified or conflicting.",
+      "Nothing leaves without a person: no agent can post, upload or schedule, and the site says plainly which steps work today and which come next.",
     ],
-    stack: ["Python", "Ollama", "ffmpeg", "YouTube Data API", "Docker"],
-    repo: "https://github.com/shahed1475/Studio",
+    stack: ["Cloudflare Workers", "LLM agents", "A2A protocol"],
+    live: "https://nightloom.abdullah-al-fahad.workers.dev/",
     flowLabel: "Pipeline",
-    flow: ["Script", "Voice", "Footage", "Render", "Review", "Upload"],
+    flow: ["Research", "Strategy", "Script", "Review", "Your approval"],
   },
   {
     index: "02",
-    title: "Lead Finder",
-    kicker: "Public-business lead intelligence",
+    title: "Inno-AI",
+    kicker: "Ingredient compliance platform",
     summary:
-      "Give it an industry, a city and a target count. It discovers businesses from public results, researches their public sites and returns a deduplicated, exportable lead list.",
+      "Checks food ingredient lists against EU and US additive rules, scans labels, suggests substitutions and answers questions through a regulatory assistant.",
     points: [
-      "Playwright drives public pages; SQLite is the source of truth; leads are tracked over time and exported to CSV or XLSX.",
-      "Each lead gets a Sales Intelligence Report. A provider-agnostic AI client plans, but Python executes, validates and deduplicates.",
-      "A written safety scope rules out credentials, private data and CAPTCHA or anti-bot bypass at every stage.",
+      "Checks ingredient names and E-numbers one product at a time, or up to 50 products at once from a pasted list or a CSV.",
+      "Scans a label photo to extract the ingredient list, and suggests alternatives for restricted or banned ingredients.",
+      "Runs on Cloudflare Workers, D1 and Workers AI. Statistics store counts only, and ingredient text is saved only if you choose to share a report.",
     ],
-    stack: ["Python", "FastAPI", "Playwright", "SQLite"],
-    repo: "https://github.com/shahed1475/Advance-lead-generation",
+    stack: ["TypeScript", "Cloudflare Workers", "D1", "Workers AI"],
+    live: "https://inno-ai.abdullah-al-fahad.workers.dev/",
     flowLabel: "Pipeline",
-    flow: ["Discover", "Research", "Deduplicate", "Export"],
+    flow: ["Scan label", "Extract ingredients", "Check EU and US rules", "Suggest substitutes"],
   },
   {
     index: "03",
-    title: "Software Testing AI",
-    kicker: "Test automation framework",
+    title: "AI Bot Tracker",
+    kicker: "See which AI bots read your website",
     summary:
-      "A Playwright-based framework that treats testing as infrastructure: tagged suites, containerised services, security scans and readable reports.",
+      "Shows which AI crawlers visit a site and why: training, search indexing, or fetching a page because someone just asked an assistant about it.",
     points: [
-      "Cross-browser and mobile-simulated runs, with API and visual-regression checks.",
-      "Tag-driven suites (@smoke, @regression, @security, @accessibility) running on Docker Compose with Selenium Grid.",
-      "OWASP ZAP scanning, Allure reports and Grafana/Prometheus monitoring wired in.",
+      "Recognises 40 known AI crawlers, including GPTBot, ClaudeBot and PerplexityBot, and sorts their visits by purpose.",
+      "Checks each visitor's IP against the ranges OpenAI, Perplexity, Google and others publish, and flags spoofed user agents as unverified.",
+      "Runs as a small Cloudflare Worker in front of a site, or as Node, Flask, Django and PHP middleware. It records only bot visits, never query strings or cookies.",
     ],
-    stack: ["Python", "Playwright", "Docker", "Allure", "OWASP ZAP"],
-    repo: "https://github.com/shahed1475/Software-testing-Ai",
+    stack: ["Cloudflare Workers", "Node.js", "Python", "PHP"],
+    live: "https://ai-bot-tracker.abdullah-al-fahad.workers.dev/",
     flowLabel: "Pipeline",
-    flow: ["Tagged suites", "Docker services", "Security scan", "Allure report"],
+    flow: ["Visit", "Verify IP", "Classify", "Log", "Dashboard"],
   },
   {
     index: "04",
-    title: "DealDoc AI",
-    kicker: "Contract management platform",
+    title: "Lintel",
+    kicker: "Website security scanner",
     summary:
-      "The database and backend foundation for an AI-assisted contract system, designed around tenant isolation from the first table.",
+      "Paste a web address and get a graded report on security headers, cookies and redirects, with fixes you can copy.",
     points: [
-      "Multi-tenant PostgreSQL on Supabase with row-level security so every organisation only ever sees its own data.",
-      "pgvector embeddings for clause search, JWT auth and realtime subscriptions.",
-      "Documents, versions, clauses, obligations and templates modelled end to end.",
+      "Twenty weighted checks across six areas, so a score means the same thing from one scan to the next.",
+      "Ready-made fixes for Cloudflare, nginx and Express, and a private score history per site so you can rescan after a fix.",
+      "Built so it cannot be turned against you: every address is checked before the request and again at each redirect, and page content is never stored.",
     ],
-    stack: ["Supabase", "PostgreSQL", "pgvector", "TypeScript"],
-    flowLabel: "Data model",
-    flow: ["Documents", "Versions", "Clauses", "Obligations", "Templates"],
+    stack: ["Cloudflare Workers", "HTTP security headers"],
+    live: "https://edge-security-scanner.abdullah-al-fahad.workers.dev/",
+    flowLabel: "Pipeline",
+    flow: ["Scan", "Read the report", "Apply the fix", "Rescan"],
   },
-  { index: "05", title: "AI Bot Visit Tracker", kicker: "AI crawler analytics middleware", summary: "Drop-in middleware for Node.js, Flask, Django and PHP that detects and logs visits from AI bots such as GPTBot, ClaudeBot and Gemini, and shows which pages they read.", points: ["Recognises 20+ AI user agents and classifies each request as indexing or retrieval.", "One schema across SQLite, MySQL and PostgreSQL, with asynchronous logging, stats endpoints and CSV or JSON export.", "Examples and test scripts for every framework, so it drops into an existing app in minutes."], stack: ["Node.js", "Python", "PHP", "SQL"], repo: "https://github.com/shahed1475/ai-bot-visit-tracker", flowLabel: "Pipeline", flow: ["Request", "Detect bot", "Classify", "Log", "Analytics"] },
+  {
+    index: "05",
+    title: "Jobbot",
+    kicker: "A job search that shows its evidence",
+    summary:
+      "Finds postings, checks visa rules against official sources and drafts a tailored CV for each country. A person reviews and sends every application.",
+    points: [
+      "Reads twelve sources every day, removes duplicates and scores each job against your profile.",
+      "Every visa verdict names its source. When nothing can be checked, the answer is unknown rather than a guess.",
+      "Builds a country-styled CV from your own profile only, and a checker blocks any line it cannot trace. It never submits an application.",
+    ],
+    stack: ["Python", "SQLite", "Playwright", "MCP"],
+    live: "https://jobbot-site.pages.dev/",
+    flowLabel: "Pipeline",
+    flow: ["Find", "Check", "Tailor", "You review and send"],
+  },
 ];
 
 export const moreWork = [
-  { title: "AutoLead Manager (live)", text: "Sales growth dashboard for lead discovery, email campaigns and pipeline tracking. Live frontend demo; the Python backend runs on a server.", stack: "React · Vite · Python", repo: "https://autolead-manager.pages.dev/" },
-{ title: "Inno-AI (live)", text: "Ingredient compliance checker for EU and US food additive rules with substitution ideas. Runs on a Cloudflare Worker with a D1 SQLite database.", stack: "TypeScript · Cloudflare Workers · D1", repo: "https://inno-ai.abdullah-al-fahad.workers.dev/" },
   {
-    title: "AI Content Repurposer",
-    text: "FastAPI and React app that turns video and audio into transcripts, summaries, captions and subtitles.",
-    stack: "FastAPI · React · TypeScript",
-    repo: "https://github.com/shahed1475/AI-Content-Repurposer",
+    title: "HOM",
+    text: "Finds businesses in a market, researches their decision makers and drafts personal outreach that you approve. Live frontend demo; the Python backend runs on a server.",
+    stack: "React · Vite · Cloudflare Pages",
+    live: "https://autolead-manager.pages.dev/",
   },
   {
-    title: "ContentOps AI",
-    text: "Content operations platform with a backend API and a dashboard, run with Docker Compose.",
-    stack: "TypeScript · Docker Compose",
-    repo: "https://github.com/shahed1475/ContentOps-AI",
+    title: "Sprint CRM AI",
+    text: "AI-powered CRM with lead discovery, automated email campaigns and analytics.",
+    stack: "Supabase · Cloudflare Pages",
+    live: "https://sprintcrm-ai.pages.dev/",
   },
   {
-    title: "PromptOS Video",
-    text: "Natural-language video editing, with its design system and Next.js foundation in place.",
-    stack: "Next.js · Prisma · FFmpeg",
-    repo: "https://github.com/shahed1475/ollA",
-  },
-  {
-    title: "Veyra",
-    text: "Python pipeline that analyses a reference video and recreates it, with planning and implementation docs.",
-    stack: "Python · Video analysis",
-    repo: "https://github.com/shahed1475/Veyra",
-  },
-  {
-    title: "Lead Harvester",
-    text: "Python toolkit for harvesting and organising business leads.",
-    stack: "Python",
-    repo: "https://github.com/shahed1475/LEAD_HARVESTER",
-  },
-  {
-    title: "POS Software",
-    text: "Point-of-sale web app for products, sales and checkout.",
-    stack: "Next.js · Prisma · Tailwind",
-    repo: "https://github.com/shahed1475/Pos-software",
-  },
-  {
-    title: "Software Agency Portal",
-    text: "Agency website with a client portal and admin panel, plus an AI worker that researches companies and drafts outreach.",
-    stack: "React · Supabase · Vite",
-    repo: "https://github.com/shahed1475/software-agency-portal",
-  },
-  {
-    title: "PopupGenix Website (live)",
-    text: "Marketing site built with React, TypeScript and Supabase.",
+    title: "PopupGenix Website",
+    text: "Marketing site for my software company, built with React, TypeScript and Supabase.",
     stack: "React · Supabase · Tailwind",
-    repo: "https://popupgenix-website.pages.dev/",
-  },
-];
-
-export const privateWork = [
-  { title: "Visa Application Assistant", text: "Local-first assistant that organises application documents and helps fill a configurable portal form under the user's control. It never submits and never bypasses CAPTCHA or OTP.", stack: "TypeScript · Fastify · Playwright · SQLite" },
-  {
-    title: "Jobbot",
-    text: "Finds jobs, tailors a country-styled resume PDF for each one, lists the skills you are missing and emails a digest. Nothing is submitted on your behalf.",
-    stack: "Python · MCP server",
-  },
-  {
-    title: "forge",
-    text: "Autonomous coding agent for the terminal. Works with local Ollama models and paid OpenAI-compatible models.",
-    stack: "Python · Ollama",
+    live: "https://popupgenix-website.pages.dev/",
   },
 ];
 
@@ -164,19 +138,19 @@ export const tools = [
 export const principles = [
   {
     title: "Guardrails before features",
-    text: "Lead Finder and Jobbot document hard limits up front. Studio's autopilot is off until a person turns it on.",
+    text: "Nightloom cannot post, upload or schedule on its own, and Lintel refuses private addresses before it makes a request. The limits come first.",
   },
   {
     title: "Models plan, code decides",
     text: "AI sits behind a typed boundary. Validation, deduplication and evidence stay in ordinary, testable code.",
   },
   {
-    title: "Local-first, portable",
-    text: "SQLite, loopback-only APIs and Docker for the always-on path. Secrets never enter git.",
+    title: "Small and portable",
+    text: "Workers, D1 and Pages keep each product small and quick to deploy. Secrets stay out of git.",
   },
   {
     title: "Checked before shipped",
-    text: "Reviewer agents, Playwright suites and phase-by-phase builds catch problems before users do.",
+    text: "Reviewer agents and automated checks catch problems before users do.",
   },
 ];
 
@@ -185,5 +159,5 @@ export const stack = [
   { group: "Backend & data", items: ["FastAPI", "Fastify", "PostgreSQL", "Supabase", "SQLite", "Prisma"] },
   { group: "Frontend", items: ["React", "Next.js", "Vite", "Tailwind CSS", "Framer Motion"] },
   { group: "Automation & AI", items: ["Playwright", "Ollama", "ffmpeg", "LLM tool-calling", "pgvector"] },
-  { group: "Delivery", items: ["Docker", "GitHub Actions", "OWASP ZAP", "Allure"] },
+  { group: "Delivery", items: ["Docker", "CI pipelines", "OWASP ZAP", "Allure"] },
 ];

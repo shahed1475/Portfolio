@@ -171,6 +171,7 @@ h2 {
 .points li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 10px; height: 1px; background: var(--accent); }
 .link { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; border-bottom: 1px solid var(--line-2); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
 .link:hover { color: var(--accent); border-color: var(--accent); }
+.case-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 
 .grid-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .more { display: flex; flex-direction: column; gap: 10px; padding: 26px; min-height: 210px; }

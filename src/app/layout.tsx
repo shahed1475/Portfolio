@@ -6,7 +6,7 @@ const display = Fraunces({ subsets: ["latin"], variable: "--font-display", displ
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-const title = "Abdullah Al Fahad — Software engineer, AI automation & full-stack";
+const title = "Abdullah Al Fahad | Software engineer, AI automation & full-stack";
 const description =
   "Software engineer building AI automation pipelines, lead-intelligence platforms and full-stack web apps with Python and TypeScript.";
 

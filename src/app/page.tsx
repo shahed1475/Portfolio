@@ -2,7 +2,7 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import "./experience.css";
 import { Effects } from "@/components/effects";
 import { Flow } from "@/components/flow";
-import { caseStudies, moreWork, principles, privateWork, profile, stack, tools } from "@/data/site";
+import { caseStudies, moreWork, principles, profile, stack, tools } from "@/data/site";
 
 const Arrow = () => (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -29,7 +29,6 @@ const contacts = [
   { label: "Email", value: profile.email, href: "mailto:" + profile.email, external: false },
   { label: "Phone", value: profile.phoneDisplay, href: "tel:" + profile.phone, external: false },
   { label: "LinkedIn", value: "Abdullah Al Fahad", href: profile.linkedin, external: true },
-  { label: "GitHub", value: "github.com/" + profile.handle, href: profile.github, external: true },
 ];
 
 export default function Home() {
@@ -86,8 +85,7 @@ export default function Home() {
             <div className="hero-flow card intro late">
               <Flow steps={caseStudies[0].flow ?? []} label="One of my pipelines, end to end" mark="Review" />
               <p className="hero-flow-note">
-                The review step blocks a video on bad files, repeated lines, duplicate titles or risky claims
-                before anything is scheduled.
+                In Nightloom a reviewer checks every draft, and nothing is posted until a person approves it.
               </p>
             </div>
             <div className="marquee intro late" role="group" aria-label="Core tools">
@@ -135,7 +133,7 @@ export default function Home() {
           <div className="wrap">
             <header className="sec-head" data-reveal>
               <p className="eyebrow">Selected work</p>
-              <h2>Four systems, built end to end.</h2>
+              <h2>Five systems, built end to end.</h2>
             </header>
 
             <div className="cases">
@@ -159,22 +157,20 @@ export default function Home() {
                         <li key={p}>{p}</li>
                       ))}
                     </ul>
-                    {c.repo ? (
-                      <a className="link" href={c.repo} target="_blank" rel="noreferrer">
-                        View source <Arrow />
+                    <div className="case-links">
+                      <a className="link" href={c.live} target="_blank" rel="noreferrer">
+                        Open live site <Arrow />
                       </a>
-                    ) : (
-                      <span className="tag">Private repository</span>
-                    )}
+                    </div>
                   </div>
                 </article>
               ))}
             </div>
 
-            <h3 className="sub" data-reveal>More projects</h3>
+            <h3 className="sub" data-reveal>More live projects</h3>
             <div className="grid-more">
               {moreWork.map((m, i) => (
-                <a key={m.title} className="card more" href={m.repo} target="_blank" rel="noreferrer" data-reveal style={delay(i % 4)}>
+                <a key={m.title} className="card more" href={m.live} target="_blank" rel="noreferrer" data-reveal style={delay(i % 4)}>
                   <div className="more-top">
                     <h4>{m.title}</h4>
                     <Arrow />
@@ -182,20 +178,6 @@ export default function Home() {
                   <p>{m.text}</p>
                   <span className="mono">{m.stack}</span>
                 </a>
-              ))}
-            </div>
-
-            <h3 className="sub" data-reveal>Private builds</h3>
-            <div className="grid-private">
-              {privateWork.map((m, i) => (
-                <div key={m.title} className="card more private" data-reveal style={delay(i)}>
-                  <div className="more-top">
-                    <h4>{m.title}</h4>
-                    <span className="tag">Private repository</span>
-                  </div>
-                  <p>{m.text}</p>
-                  <span className="mono">{m.stack}</span>
-                </div>
               ))}
             </div>
           </div>
@@ -270,7 +252,7 @@ export default function Home() {
       <footer className="foot">
         <div className="wrap foot-in">
           <span>© {new Date().getFullYear()} {profile.name}</span>
-          <a href={profile.github} target="_blank" rel="noreferrer">github.com/{profile.handle}</a>
+          <a href={"mailto:" + profile.email}>{profile.email}</a>
         </div>
       </footer>
     </>
