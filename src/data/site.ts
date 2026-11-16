@@ -139,21 +139,9 @@ export const caseStudies: CaseStudy[] = [
     flowLabel: "Pipeline",
     flow: ["Discover leads", "Run campaign", "Track results"],
   },
-  {
-    index: "08",
-    title: "PopupGenix Website",
-    kicker: "Marketing site for my software company",
-    summary:
-      "The public website of PopupGenix, covering web development, mobile apps and digital marketing for businesses.",
-    points: [
-      "Presents the company's services and portfolio in one responsive site.",
-      "Built with React, TypeScript and Tailwind, with Supabase behind it.",
-      "Deployed on Cloudflare Pages and updated by pushing to the repository.",
-    ],
-    stack: ["React", "TypeScript", "Tailwind", "Supabase"],
-    live: "https://popupgenix-website.pages.dev/",
-  },
 ];
+
+export const companySite = "https://popupgenix-website.pages.dev/";
 
 export const tools = [
   "Python", "TypeScript", "FastAPI", "Playwright", "Supabase", "Docker",

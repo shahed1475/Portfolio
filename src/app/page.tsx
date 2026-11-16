@@ -2,7 +2,7 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import "./experience.css";
 import { Effects } from "@/components/effects";
 import { Flow } from "@/components/flow";
-import { caseStudies, principles, profile, stack, tools } from "@/data/site";
+import { caseStudies, companySite, principles, profile, stack, tools } from "@/data/site";
 
 const Arrow = () => (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -124,6 +124,11 @@ export default function Home() {
                     <li key={s}>{s}</li>
                   ))}
                 </ul>
+                <div className="case-links" style={{ marginTop: 24 }}>
+                  <a className="link" href={companySite} target="_blank" rel="noreferrer">
+                    Visit the PopupGenix website <Arrow />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -133,7 +138,7 @@ export default function Home() {
           <div className="wrap">
             <header className="sec-head" data-reveal>
               <p className="eyebrow">Selected work</p>
-              <h2>Eight live projects, built end to end.</h2>
+              <h2>Seven live projects, built end to end.</h2>
             </header>
 
             <div className="cases">
