@@ -2,7 +2,7 @@ export const profile = {
   name: "Abdullah Al Fahad",
   handle: "shahed1475",
   role: "Software engineer · AI automation & full-stack",
-  avatar: "/avatar.png",
+  avatar: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/avatar.png`,
   email: "shahedalfahad19@gmail.com",
   phone: "+8801879574874",
   phoneDisplay: "+880 1879 574874",
@@ -71,7 +71,7 @@ export const caseStudies: CaseStudy[] = [
       "Runs as a small Cloudflare Worker in front of a site, or as Node, Flask, Django and PHP middleware. It records only bot visits, never query strings or cookies.",
     ],
     stack: ["Cloudflare Workers", "Node.js", "Python", "PHP"],
-    live: "https://ai-bot-tracker.abdullah-al-fahad.workers.dev/",
+    live: "https://aibots.popupgenix.com/",
     flowLabel: "Pipeline",
     flow: ["Visit", "Verify IP", "Classify", "Log", "Dashboard"],
   },
@@ -141,7 +141,7 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export const companySite = "https://popupgenix-website.pages.dev/";
+export const companySite = "https://popupgenix.com/";
 
 export const tools = [
   "Python", "TypeScript", "FastAPI", "Playwright", "Supabase", "Docker",
