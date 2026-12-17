@@ -2,7 +2,9 @@ export const profile = {
   name: "Abdullah Al Fahad",
   handle: "shahed1475",
   role: "Software engineer · AI automation & full-stack",
-  avatar: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/avatar.png`,
+  // Relative on purpose: the page lives at /Portfolio/ on GitHub Pages and at /
+  // elsewhere, and GitHub's Pages setup rewrites next.config during its build.
+  avatar: "avatar.png",
   email: "shahedalfahad19@gmail.com",
   phone: "+8801879574874",
   phoneDisplay: "+880 1879 574874",
